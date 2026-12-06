@@ -6,7 +6,7 @@
 
 When you run many AI agents at once, you stop writing most of the code yourself. Your job becomes two things: deciding what should happen, and seeing what did happen. Both go wrong at the wrong altitude. People dictate code that a model would write better, and agents hand back logs when they should show what changed.
 
-This repo is a small philosophy for both halves, plus a skill that teaches it to your agent.
+This repo is a small philosophy for both halves, plus a skill that teaches it to your agent. The short version is the blog post: **[Coding is solved. Deciding isn't.](https://albertywu.github.io/altitude/)**
 
 ## Principles
 

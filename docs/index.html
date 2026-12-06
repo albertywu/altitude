@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding is solved. Deciding isn't.</title>
+<meta name="description" content="I had AI agents solve every Advent of Code puzzle ever, in five languages, in under an hour. What's left for people is deciding, and most of us decide at the wrong altitude.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Coding is solved. Deciding isn't.">
+<meta property="og:description" content="Every Advent of Code puzzle ever, in five languages, by AI agents: 6 human decisions, 0 lines of human code. What's left for people is deciding, at the right altitude.">
+<meta property="og:image" content="https://albertywu.github.io/altitude/img/social.png">
+<meta property="og:url" content="https://albertywu.github.io/altitude/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Coding is solved. Deciding isn't.">
+<meta name="twitter:description" content="Every Advent of Code puzzle ever, in five languages, by AI agents: 6 human decisions, 0 lines of human code.">
+<meta name="twitter:image" content="https://albertywu.github.io/altitude/img/social.png">
+<style>
+  body { margin: 0; background: #fff; color: #222; font: 18px/1.65 Georgia, "Iowan Old Style", serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 22px 80px; }
+  h1 { font: 800 44px/1.1 system-ui, -apple-system, sans-serif; letter-spacing: -1px; margin: 0 0 12px; }
+  h2 { font: 700 24px/1.25 system-ui, -apple-system, sans-serif; margin: 48px 0 8px; }
+  .dek { font-size: 21px; color: #555; margin: 0 0 8px; }
+  .by { font: 14px system-ui, sans-serif; color: #888; margin-bottom: 32px; }
+  figure { margin: 28px 0; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid #eee; border-radius: 8px; }
+  figcaption { font: 14px/1.45 system-ui, sans-serif; color: #777; margin-top: 8px; }
+  blockquote { margin: 24px 0; padding: 4px 0 4px 18px; border-left: 3px solid #e3a965; color: #444; }
+  table { border-collapse: collapse; width: 100%; font: 15px/1.4 system-ui, sans-serif; margin: 16px 0; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+  code { font: 15px ui-monospace, Menlo, monospace; background: #f5f5f5; padding: 1px 4px; border-radius: 4px; }
+  a { color: #3c5fa8; }
+  .end { margin-top: 48px; padding-top: 20px; border-top: 1px solid #eee; font: 15px/1.6 system-ui, sans-serif; color: #555; }
+</style>
+</head>
+<body>
+<main>
+<h1>Coding is solved. Deciding isn't.</h1>
+<p class="dek">What I learned running about 25 AI agents at once: the work that's left for people is deciding, and most of us decide at the wrong altitude.</p>
+<div class="by">Albert Wu · December 2026</div>
+
+<p>This weekend I asked an agent to "go see if you can solve Advent of Code." An hour later, a team of AI agents had solved every puzzle from every year, 2015 through today, in Python, JavaScript, Go, Rust and C++. Every answer was checked against the official one.</p>
+
+<figure>
+  <img src="img/hook.png" alt="Heatmap of solve times for every Advent of Code day from 2015 to 2026, with headline numbers: 1,340 programs, 59 minutes, $49, 6 human decisions">
+  <figcaption>Each square is one puzzle day, shaded by how long it took to solve and port to all five languages. The orange square is the only wrong answer. The system caught it and handed that day to a stronger model, which fixed it.</figcaption>
+</figure>
+
+<p>That's 1,340 programs. The 262 days from past years took 59 minutes of wall-clock time with 20 agents working in parallel, and the whole thing cost about $49 at list price. I wrote zero lines of code.</p>
+
+<p>What I did do was make six decisions: solve it, do every year, put each year in its own folder, show me a progress page, track what it costs, and when a solver gets an answer wrong, hand that day to a stronger model. Those six sentences were the whole human contribution.</p>
+
+<p>Puzzles aren't production systems, and I'm not claiming they are. But I've been working this way for real work for weeks now, and the pattern holds. When agents write the code, my job comes down to two things: <b>deciding what should happen</b> and <b>seeing what did happen</b>. Both go wrong at the wrong altitude.</p>
+
+<h2>Decide, don't dictate</h2>
+
+<p>The most common thing I see when engineers start working with agents is micromanagement. They dictate coding patterns, name the functions, and spell out the fix step by step. That's the level where models are now better than most of us. It also locks the agent into the solution the engineer already had in mind.</p>
+
+<p>When you state the problem one level up, as a product concern with constraints, the model often finds a cleverer solution than the one you would have dictated. Who is it for? What does good look like? What must not break? What may it cost?</p>
+
+<blockquote>A useful test: if a decision still makes sense to someone who never reads the code, it's at the right altitude. "Profile pages must load in under 50 ms without ever showing stale data" is a decision. "Add a 300-second TTL in <code>get_profile</code>" is the agent's job.</blockquote>
+
+<h2>Your output is decisions, so count them</h2>
+
+<p>I built a small system for steering many agents from my phone. When an agent is blocked on something only I can decide, it sends me a card, and I swipe through the open cards and tap A or B. My stats page counted those taps: 36 decisions this month. That felt low, and it was.</p>
+
+<p>So I had a model read every message I'd sent my agents in the last six days, 845 of them, and pick out the decisions. I defined a decision as any time I committed to something that changed what got done: approving or shipping, picking between options, setting scope or priority, stopping work, setting a standing rule ("from now on…"), or handing work to someone. It found 460. Most of my steering wasn't in the cards at all. It was in the messages I typed in threads.</p>
+
+<h2>Measure leverage, not just count</h2>
+
+<p>A count tells you how much you steer, but not whether it mattered. So each decision also gets a leverage score from 1 to 5:</p>
+
+<table>
+  <tr><th>Level</th><th>What it means</th></tr>
+  <tr><td><b>5 · Strategic</b></td><td>sets direction for a project or area: many people, weeks of work</td></tr>
+  <tr><td><b>4 · High</b></td><td>a production change, touches other people or teams, or costly to undo</td></tr>
+  <tr><td><b>3 · Meaningful</b></td><td>ships or reshapes a feature, or sets a standing rule for how agents work</td></tr>
+  <tr><td><b>2 · Local</b></td><td>steers one task</td></tr>
+  <tr><td><b>1 · Trivial</b></td><td>wording, formatting, a one-off preference</td></tr>
+</table>
+
+<figure>
+  <img src="img/leverage.png" alt="Bar chart of 460 decisions by leverage: 1 strategic, 56 high, 193 meaningful, 170 local, 40 trivial">
+  <figcaption>Six days of my decisions. The 57 at levels 4 and 5 are where my attention mattered most.</figcaption>
+</figure>
+
+<p>Most of my decisions sit at levels 2 and 3. The goal isn't more decisions. It's a different mix: fewer 1s and 2s, which agents should handle by taking sensible defaults, and a bigger share of 4s and 5s. That's the shift in altitude, measured. A score given at the moment of deciding is only a guess, so the next step is to re-score each decision later from what actually happened: did it ship, how many people did it reach, was it undone?</p>
+
+<h2>Make deciding cheap</h2>
+
+<p>If decisions are the job, the interface for them matters. An agent should ask only when there's no sensible default <i>and</i> the call is about priority or scope, is costly to undo, or affects other people. Otherwise it should pick the default, do it, and tell me what it chose. When it does ask, the question has to fit on a card I can answer on my phone, days later, with no context.</p>
+
+<figure>
+  <img src="img/decision-card.png" alt="A decision card: one plain question, two options that each say what happens, a recommendation, a small picture of the change, and a link to the evidence" style="max-width:380px">
+  <figcaption>One plain question. Two options, each saying what happens, including how to undo it. A recommendation, a small picture of the change, and one link to the evidence. Park if it isn't worth my time.</figcaption>
+</figure>
+
+<h2>Show the change, not the log</h2>
+
+<p>The other half of the job is seeing what happened. Agents love to report what they did, step by step. What I need to see is what changed, against a calm, familiar picture of the system. The change is the figure, and the system is the ground: same layout before and after, everything existing in one quiet color, and only what the change touches in the accent.</p>
+
+<figure>
+  <img src="img/cache.png" alt="A service drawn before and after adding a read cache, same layout, with only the new cache and its arrows in orange">
+  <figcaption>Before and after adding a read cache. You can find the change in a second because nothing else moved.</figcaption>
+</figure>
+
+<p>Every report also gets zoom levels. A glance (one sentence and one picture, readable on a phone) links down to a summary, then to the reference detail, then to the source. Each level answers a different question for a reader with a different amount of time.</p>
+
+<figure>
+  <img src="img/ladder.png" alt="Zoom levels: glance, summary, reference, source">
+</figure>
+
+<h2>Take it with you</h2>
+
+<p>I wrote all of this down as <a href="https://github.com/albertywu/altitude">Altitude</a>, an open repo with the principles, a visual language for showing change with a dozen worked examples, and an agent skill. Drop <code>skills/altitude/SKILL.md</code> into Claude Code or any agent that reads skills, or paste it into your <code>AGENTS.md</code>. It teaches the agent when to ask and when to take a default, how to write a decision card, and how to show you a change.</p>
+
+<p>Agents can write the code. The leverage that's left is in what you decide and how quickly you can see the result. Spend your attention there.</p>
+
+<div class="end">
+  Repo: <a href="https://github.com/albertywu/altitude">github.com/albertywu/altitude</a> ·
+  The Advent of Code run: <a href="https://github.com/albertywu/adventofcode">github.com/albertywu/adventofcode</a>
+</div>
+</main>
+</body>
+</html>
