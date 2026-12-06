@@ -64,7 +64,7 @@ Counting decisions tells you how much steering you do. It doesn't tell you wheth
 
 Give a model the freedom and it makes basic product decisions better than most people. On 29 real decision cards in one month, the human picked the agent's recommendation 25 times (86%). The four overrules were about **trust and risk** (how secrets get restored), **taste** (a placeholder mark versus a real icon), **people** (whether to post an announcement) and **direction** (the next step for a product's rules).
 
-What stays human: **wanting things** (which problems are worth solving, when to stop), **context the model can't see**, **taste**, **accountability** and **people**. Tools worth building:
+What stays human: **authority over risk** (owning risky calls and having the standing to make them), **the physical world** (where software meets hardware, places and people), **wanting things** (which problems are worth solving, when to stop), **context the model can't see**, **taste**, **people**, and, half joking, **touching grass**. Tools worth building:
 
 - **Agreement autopilot:** track agree/overrule per kind of decision. Where agreement is near 100%, the agent decides and tells you.
 - **Veto instead of approve:** the agent acts and you get an undo window.
