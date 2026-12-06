@@ -29,6 +29,7 @@
   td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
   code { font: 15px ui-monospace, Menlo, monospace; background: #f5f5f5; padding: 1px 4px; border-radius: 4px; }
   a { color: #3c5fa8; }
+  li { margin: 6px 0; }
   .end { margin-top: 48px; padding-top: 20px; border-top: 1px solid #eee; font: 15px/1.6 system-ui, sans-serif; color: #555; }
 </style>
 </head>
@@ -109,11 +110,35 @@
   <img src="img/ladder.png" alt="Zoom levels: glance, summary, reference, source">
 </figure>
 
+<h2>What's left for people</h2>
+
+<p>I've come to think it isn't only coding that's solved. Give a model the freedom and it makes basic product decisions better than most people. My own decision cards say so: of the 29 real decisions agents brought me this month, I picked the agent's recommendation 25 times. That's 86%.</p>
+
+<p>The four times I overruled it are a good map of what's still ours:</p>
+<ul>
+  <li><b>Trust and risk:</b> how secrets get restored on a new machine.</li>
+  <li><b>Taste:</b> ship a plain placeholder mark now, or wait for a real icon.</li>
+  <li><b>People:</b> whether to post an announcement to a channel full of humans.</li>
+  <li><b>Direction:</b> what the next step for a product's rules should be.</li>
+</ul>
+
+<p>Put more generally, five things are left. <b>Wanting things:</b> choosing which problems are worth solving and when to stop. <b>Context the model can't see:</b> hallway conversations, confidential plans, unwritten rules. <b>Taste:</b> sensing "this feels off" before any metric shows it. <b>Accountability:</b> someone has to own the risk, which is a social and legal fact, not a capability gap. <b>People:</b> trust, persuasion, getting another person to say yes.</p>
+
+<p>So the tools worth building are the ones that close that last gap:</p>
+<ul>
+  <li><b>Agreement autopilot.</b> Track how often you agree with the agent for each kind of decision. Where you agree nearly every time, the agent decides and tells you. You only see the decisions where it can't predict what <i>you</i> would choose.</li>
+  <li><b>Veto instead of approve.</b> The agent acts and you get an undo window ("doing this at 3pm, tap to stop"). Accountability stays with you without blocking on you.</li>
+  <li><b>A context pipe.</b> Feed agents the context only you have, such as meeting notes and a private priorities file, so the gap is missing information, not judgment.</li>
+  <li><b>A model of your taste.</b> Learn from your overrules and reactions, and ask only when the prediction is shaky.</li>
+  <li><b>An outcome loop.</b> Re-score every decision a week later from what actually happened, so you learn where your interventions helped.</li>
+  <li><b>Direction cards.</b> Instead of "A or B?", the agent proposes what's worth doing next, ranked by expected impact. You steer the overall direction, not individual tasks.</li>
+</ul>
+
 <h2>Take it with you</h2>
 
 <p>I wrote all of this down as <a href="https://github.com/albertywu/altitude">Altitude</a>, an open repo with the principles, a visual language for showing change with a dozen worked examples, and an agent skill. Drop <code>skills/altitude/SKILL.md</code> into Claude Code or any agent that reads skills, or paste it into your <code>AGENTS.md</code>. It teaches the agent when to ask and when to take a default, how to write a decision card, and how to show you a change.</p>
 
-<p>Agents can write the code. The leverage that's left is in what you decide and how quickly you can see the result. Spend your attention there.</p>
+<p>Agents can write the code, and more and more they can make the everyday calls too. What's left is wanting the right things, owning the risk, and bringing other people along. Spend your attention there, and build tools that give agents the rest.</p>
 
 <div class="end">
   Repo: <a href="https://github.com/albertywu/altitude">github.com/albertywu/altitude</a> ·

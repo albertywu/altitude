@@ -59,3 +59,16 @@ Counting decisions tells you how much steering you do. It doesn't tell you wheth
 - Counting only button taps (36) missed most of the steering: decisions typed into threads were more than ten times as many.
 - Most decisions sit at levels 2 and 3. Over time you want fewer 1s and 2s (agents should take those defaults themselves) and a larger share of 4s and 5s. That is the altitude shift, measured.
 - A score given when the decision is made is a guess. Re-score it later from what actually happened: did it ship, how many people did it reach, was it undone?
+
+## What's left for people
+
+Give a model the freedom and it makes basic product decisions better than most people. On 29 real decision cards in one month, the human picked the agent's recommendation 25 times (86%). The four overrules were about **trust and risk** (how secrets get restored), **taste** (a placeholder mark versus a real icon), **people** (whether to post an announcement) and **direction** (the next step for a product's rules).
+
+What stays human: **wanting things** (which problems are worth solving, when to stop), **context the model can't see**, **taste**, **accountability** and **people**. Tools worth building:
+
+- **Agreement autopilot:** track agree/overrule per kind of decision. Where agreement is near 100%, the agent decides and tells you.
+- **Veto instead of approve:** the agent acts and you get an undo window.
+- **Context pipe:** feed agents what only you know, so the gap is information, not judgment.
+- **A model of your taste:** learn from overrules, and ask only when the prediction is shaky.
+- **Outcome loop:** re-score decisions from what actually happened.
+- **Direction cards:** the agent proposes what's worth doing next. You steer the overall direction.
