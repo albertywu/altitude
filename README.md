@@ -1,1 +1,7 @@
-# show-the-change
+# Show the change
+
+A small visual language for explaining change, at any zoom level and in any domain.
+
+**[Read CHANGE.md →](CHANGE.md)**
+
+![A profile service before and after adding a read cache](img/cache.png)
