@@ -2,11 +2,11 @@
 
 **Work with agents at the right altitude.**
 
+![Coding is solved. Deciding isn't. Every Advent of Code puzzle from 2015 to 2026 solved by agents in five languages](img/hook.png)
+
 When you run many AI agents at once, you stop writing most of the code yourself. Your job becomes two things: deciding what should happen, and seeing what did happen. Both go wrong at the wrong altitude. People dictate code that a model would write better, and agents hand back logs when they should show what changed.
 
-This repo is a small philosophy for both halves.
-
-![A decision card: one question, two options with what each does, a picture of the change](img/decision-card.png)
+This repo is a small philosophy for both halves, plus a skill that teaches it to your agent.
 
 ## Principles
 
@@ -17,6 +17,16 @@ This repo is a small philosophy for both halves.
 5. **The change is the figure.** When an agent reports back, it shows what changed against a calm, familiar picture of the system, not a log of what it did.
 6. **Zoom, don't scroll.** Every report has a glance, a summary, a reference and the source, and each level links one level down.
 7. **Truth over polish.** Green needs evidence. Planned work is drawn as planned.
+
+## Use it with your agent
+
+[`skills/altitude/SKILL.md`](skills/altitude/SKILL.md) is a self-contained [Agent Skill](https://agentskills.io): it teaches a coding agent when to ask versus take a default, how to write a decision card, which zoom level to report at, and how to draw a change.
+
+- **Claude Code:** `cp -r skills/altitude ~/.claude/skills/`
+- **Other agents** that read skills: copy the folder into the agent's skills directory.
+- **Anything else:** paste `SKILL.md` into your `AGENTS.md` or system prompt.
+
+![A decision card: one question, two options with what each does, a picture of the change](img/decision-card.png)
 
 ## Read more
 
